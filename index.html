@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JUYQTI - 橘又青牌无畏契约人格测试</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- 封面 -->
+    <div id="cover" class="page active">
+      <div class="cover-bg"></div>
+      <div class="cover-content">
+        <div class="cover-badge">PERSONALITY TEST</div>
+        <h1 class="cover-title">橘又青牌<br><span class="highlight">无畏契约</span><br>人格测试</h1>
+        <p class="cover-subtitle">你是战场上的谁？</p>
+        <div class="cover-info">共 20 题 · 约 3 分钟</div>
+        <button class="btn-start" onclick="startQuiz()">开始测试</button>
+        <div class="cover-footer">JUYQTI @无畏契约游戏ID</div>
+      </div>
+    </div>
+
+    <!-- 答题页 -->
+    <div id="quiz" class="page">
+      <div class="quiz-header">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="quiz-counter">
+          <span id="currentQ">1</span> / <span id="totalQ">20</span>
+        </div>
+      </div>
+      <div class="quiz-body">
+        <div class="question-card" id="questionCard">
+          <h2 class="question-text" id="questionText"></h2>
+          <div class="options" id="optionsContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 结果页 -->
+    <div id="result" class="page">
+      <div class="result-container">
+        <div class="result-header">
+          <div class="result-portrait-wrap">
+            <img id="resultPortrait" class="result-portrait" src="" alt="">
+            <div class="result-portrait-glow"></div>
+          </div>
+          <div class="result-role" id="resultRole"></div>
+          <h1 class="result-name" id="resultName"></h1>
+          <div class="result-quote" id="resultQuote"></div>
+          <div class="result-tags" id="resultTags"></div>
+        </div>
+
+        <div class="result-section">
+          <h3>四维画像</h3>
+          <canvas id="radarChart" width="300" height="300"></canvas>
+          <div class="radar-labels">
+            <span class="label-top">进攻性</span>
+            <span class="label-right">信息量</span>
+            <span class="label-bottom">团队性</span>
+            <span class="label-left">策略性</span>
+          </div>
+        </div>
+
+        <div class="result-section">
+          <h3>匹配度排行</h3>
+          <div class="match-list" id="matchList"></div>
+        </div>
+
+        <div class="result-section">
+          <h3>角色档案</h3>
+          <div class="profile-card">
+            <div class="profile-row">
+              <span class="profile-label">战斗风格</span>
+              <span class="profile-value" id="profileStyle"></span>
+            </div>
+            <div class="profile-row">
+              <span class="profile-label">适合位置</span>
+              <span class="profile-value" id="profilePosition"></span>
+            </div>
+            <div class="profile-row">
+              <span class="profile-label">代表武器</span>
+              <span class="profile-value" id="profileWeapon"></span>
+            </div>
+            <div class="profile-row">
+              <span class="profile-label">理想队友</span>
+              <span class="profile-value" id="profileTeammate"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-section">
+          <h3>深度解析</h3>
+          <div class="analysis-card" id="analysisCard"></div>
+        </div>
+
+        <div class="result-section share-section">
+          <button class="btn-share" onclick="shareResult()">保存分享卡片</button>
+          <button class="btn-restart" onclick="restart()">重新测试</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="shareCanvas" style="display:none"></canvas>
+  <script src="app.js"></script>
+</body>
+</html>
